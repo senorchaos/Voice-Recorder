@@ -1,0 +1,73 @@
+.App {
+  background: linear-gradient(145deg, #2a2a2a, #1a1a1a);
+  min-height: 100vh;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Phone frame container */
+.phone-frame {
+  width: 320px;
+  height: 600px;
+  background: #000;
+  border-radius: 25px;
+  padding: 15px;
+  box-shadow: 
+    0 0 20px rgba(255,255,255,0.1),
+    inset 0 0 0 2px #333,
+    inset 0 0 0 4px #666;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Notch at top of phone */
+.phone-frame::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 20px;
+  background: #000;
+  border-radius: 0 0 15px 15px;
+  z-index: 10;
+}
+
+/* Home indicator at bottom */
+.phone-frame::after {
+  content: '';
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 4px;
+  background: #666;
+  border-radius: 2px;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 400px) {
+  .App {
+    padding: 10px;
+  }
+  
+  .phone-frame {
+    width: 100%;
+    max-width: 340px;
+    height: 90vh;
+    max-height: 640px;
+    border-radius: 20px;
+    padding: 12px;
+  }
+}
+
+@media (max-height: 700px) {
+  .phone-frame {
+    height: 85vh;
+    max-height: 580px;
+  }
+}
