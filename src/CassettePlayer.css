@@ -78,45 +78,68 @@
   height: 60px;
 }
 
-/* Individual wheel styling */
+/* Realistic cassette wheel styling - matching original image */
 .wheel {
-  width: 40px;
-  height: 40px;
-  background: radial-gradient(circle, #333, #111);
-  border: 2px solid #666;
+  width: 45px;
+  height: 45px;
+  background: 
+    radial-gradient(circle at center, #666 0%, #666 20%, transparent 20%, transparent 25%, #333 25%, #333 45%, transparent 45%, transparent 50%, #222 50%, #222 70%, #111 70%, #111 100%);
+  border: 3px solid #888;
   border-radius: 50%;
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
+  box-shadow: 
+    inset 0 2px 4px rgba(255,255,255,0.2),
+    inset 0 -2px 4px rgba(0,0,0,0.8),
+    0 2px 6px rgba(0,0,0,0.6);
 }
 
 .wheel-inner {
-  width: 30px;
-  height: 30px;
-  background: radial-gradient(circle, #222, #000);
+  width: 35px;
+  height: 35px;
+  background: 
+    radial-gradient(circle at center, #444 0%, #444 10%, #222 10%, #222 20%, #111 20%, #111 40%, #333 40%, #333 60%, #222 60%, #222 80%, #111 80%, #111 100%);
+  border: 1px solid #555;
   border-radius: 50%;
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
+  box-shadow: inset 0 1px 2px rgba(255,255,255,0.3), inset 0 -1px 2px rgba(0,0,0,0.8);
+}
+
+/* Center hub */
+.wheel-inner::before {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: radial-gradient(circle, #222, #000);
+  border: 1px solid #333;
+  border-radius: 50%;
+  box-shadow: inset 0 1px 1px rgba(255,255,255,0.2);
 }
 
 .wheel-spoke {
   position: absolute;
-  width: 2px;
-  height: 12px;
-  background: #555;
-  border-radius: 1px;
+  width: 1px;
+  height: 14px;
+  background: linear-gradient(to bottom, #555, #333, #111);
+  border-radius: 0.5px;
   transform-origin: center;
+  box-shadow: 0 0 1px rgba(0,0,0,0.8);
 }
 
 .wheel-spoke:nth-child(1) { transform: rotate(0deg); }
-.wheel-spoke:nth-child(2) { transform: rotate(60deg); }
-.wheel-spoke:nth-child(3) { transform: rotate(120deg); }
-.wheel-spoke:nth-child(4) { transform: rotate(180deg); }
-.wheel-spoke:nth-child(5) { transform: rotate(240deg); }
-.wheel-spoke:nth-child(6) { transform: rotate(300deg); }
+.wheel-spoke:nth-child(2) { transform: rotate(45deg); }
+.wheel-spoke:nth-child(3) { transform: rotate(90deg); }
+.wheel-spoke:nth-child(4) { transform: rotate(135deg); }
+.wheel-spoke:nth-child(5) { transform: rotate(180deg); }
+.wheel-spoke:nth-child(6) { transform: rotate(225deg); }
+.wheel-spoke:nth-child(7) { transform: rotate(270deg); }
+.wheel-spoke:nth-child(8) { transform: rotate(315deg); }
 
 /* Wheel animations */
 .wheel.play .wheel-inner,
@@ -275,6 +298,22 @@
 .control-btn.delete .delete-icon {
   color: white;
   font-size: 16px;
+}
+
+/* Add green save button styles */
+.control-btn.save {
+  background: linear-gradient(145deg, #44ff44, #00cc00);
+  border-color: #009900;
+}
+
+.control-btn.save:hover {
+  background: linear-gradient(145deg, #66ff66, #00dd00);
+}
+
+.control-btn.save .save-icon {
+  color: white;
+  font-size: 16px;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
 }
 
 /* Play button holding state */

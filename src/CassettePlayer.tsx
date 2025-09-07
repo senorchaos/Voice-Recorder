@@ -12,6 +12,26 @@ const CassettePlayer: React.FC = () => {
   const stopClickCount = useRef(0);
   const playHoldTimer = useRef<NodeJS.Timeout | null>(null);
 
+  // Create rewind sound effect
+  const playRewindSound = useCallback(() => {
+    const audioContext = new (window.AudioContext || (window as any).webkitAudioContext)();
+    const oscillator = audioContext.createOscillator();
+    const gainNode = audioContext.createGain();
+    
+    oscillator.connect(gainNode);
+    gainNode.connect(audioContext.destination);
+    
+    // Create a descending rewind sound
+    oscillator.frequency.setValueAtTime(800, audioContext.currentTime);
+    oscillator.frequency.exponentialRampToValueAtTime(200, audioContext.currentTime + 0.6);
+    
+    gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.6);
+    
+    oscillator.start(audioContext.currentTime);
+    oscillator.stop(audioContext.currentTime + 0.6);
+  }, []);
+
   const handleStopClick = useCallback(() => {
     stopClickCount.current += 1;
     
@@ -32,6 +52,9 @@ const CassettePlayer: React.FC = () => {
       setPlayerState('rewind');
       setIsAtBeginning(true);
       
+      // Play rewind sound
+      playRewindSound();
+      
       // Show rewind animation briefly, then stop
       setTimeout(() => {
         setPlayerState('stop');
@@ -43,7 +66,7 @@ const CassettePlayer: React.FC = () => {
       }
       stopClickCount.current = 0;
     }
-  }, [playerState]);
+  }, [playerState, playRewindSound]);
 
   const handlePlayMouseDown = useCallback(() => {
     if (playerState !== 'record') {
@@ -96,7 +119,7 @@ const CassettePlayer: React.FC = () => {
             <div className="tape-wheels">
               <div className={`wheel left-wheel ${playerState}`}>
                 <div className="wheel-inner">
-                  {Array.from({ length: 6 }).map((_, i) => (
+                  {Array.from({ length: 8 }).map((_, i) => (
                     <div key={i} className="wheel-spoke" />
                   ))}
                 </div>
@@ -111,7 +134,7 @@ const CassettePlayer: React.FC = () => {
 
               <div className={`wheel right-wheel ${playerState}`}>
                 <div className="wheel-inner">
-                  {Array.from({ length: 6 }).map((_, i) => (
+                  {Array.from({ length: 8 }).map((_, i) => (
                     <div key={i} className="wheel-spoke" />
                   ))}
                 </div>
@@ -154,6 +177,13 @@ const CassettePlayer: React.FC = () => {
           onClick={() => console.log('Delete clicked')}
         >
           <div className="delete-icon">🗑</div>
+        </button>
+
+        <button 
+          className={`control-btn save`}
+          onClick={() => console.log('Save to database clicked')}
+        >
+          <div className="save-icon">💾</div>
         </button>
       </div>
       </div>

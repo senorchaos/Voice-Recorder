@@ -7,19 +7,21 @@
   justify-content: center;
 }
 
-/* Phone frame container */
+/* Phone frame container - more realistic iPhone style */
 .phone-frame {
-  width: 320px;
-  height: 600px;
-  background: #000;
-  border-radius: 25px;
-  padding: 15px;
+  width: 340px;
+  height: 640px;
+  background: linear-gradient(145deg, #1a1a1a, #000);
+  border-radius: 35px;
+  padding: 8px;
   box-shadow: 
-    0 0 20px rgba(255,255,255,0.1),
-    inset 0 0 0 2px #333,
-    inset 0 0 0 4px #666;
+    0 0 30px rgba(0,0,0,0.8),
+    0 0 0 1px #333,
+    0 0 0 2px #111,
+    inset 0 1px 0 rgba(255,255,255,0.1);
   position: relative;
   overflow: hidden;
+  border: 3px solid #2a2a2a;
 }
 
 /* Notch at top of phone */
